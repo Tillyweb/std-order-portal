@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบสั่งงานออนไลน์ | ห.จ.ก S.T.D. DENTALLAB จำกัด</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#16213e',
+            'navy-dark': '#0f1629',
+            gold: '#d4af37',
+            'gold-light': '#e8c965',
+          },
+          fontFamily: {
+            prompt: ['Prompt', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 font-prompt text-navy min-h-screen">
+  
+  <!-- Header -->
+  <header class="bg-navy text-white shadow-lg">
+    <div class="max-w-3xl mx-auto px-4 py-5">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-gold rounded-full flex items-center justify-center">
+          <span class="text-navy-dark text-2xl">🦷</span>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold font-prompt tracking-wide">ห.จ.ก S.T.D. DENTALLAB จำกัด</h1>
+          <p class="text-gold text-sm font-inter">Online Order System</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Progress Steps -->
+  <div class="bg-white border-b border-gray-200">
+    <div class="max-w-3xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-center gap-4 text-sm font-inter">
+        <div class="flex items-center gap-2" id="step1-indicator">
+          <span class="w-7 h-7 bg-gold text-navy-dark rounded-full flex items-center justify-center font-bold text-xs">1</span>
+          <span class="text-navy font-medium hidden sm:inline">กรอกแบบฟอร์ม</span>
+        </div>
+        <div class="w-12 h-px bg-gray-300"></div>
+        <div class="flex items-center gap-2 text-gray-400" id="step2-indicator">
+          <span class="w-7 h-7 bg-gray-200 text-gray-400 rounded-full flex items-center justify-center font-bold text-xs">2</span>
+          <span class="hidden sm:inline">ส่งคำสั่งซื้อ</span>
+        </div>
+        <div class="w-12 h-px bg-gray-300"></div>
+        <div class="flex items-center gap-2 text-gray-400" id="step3-indicator">
+          <span class="w-7 h-7 bg-gray-200 text-gray-400 rounded-full flex items-center justify-center font-bold text-xs">3</span>
+          <span class="hidden sm:inline">เสร็จสิ้น</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    
+    <!-- Error Banner -->
+    <div id="error-banner" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6 text-sm font-inter"></div>
+
+    <form id="order-form" class="space-y-6">
+      
+      <!-- Section 1: Clinic Info -->
+      <section class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="bg-gradient-to-r from-navy to-navy-dark px-5 py-4 flex items-center gap-2">
+          <span class="text-xl">🏥</span>
+          <h2 class="text-white font-semibold text-base">ข้อมูลคลินิก / Clinic Information</h2>
+        </div>
+        <div class="p-5 space-y-4">
+          
+          <!-- Clinic Name -->
+          <div>
+            <label for="clinicName" class="block text-sm font-medium text-navy mb-1.5">
+              ชื่อคลินิก <span class="text-red-500">*</span>
+              <span class="text-gray-400 text-xs font-inter font-normal ml-1">/ Clinic Name</span>
+            </label>
+            <input type="text" id="clinicName" name="clinicName" required minlength="2"
+              class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold transition text-base font-inter"
+              placeholder="กรุณากรอกชื่อคลินิก">
+          </div>
+
+          <!-- Clinic Address -->
+          <div>
+            <label for="clinicAddress" class="block text-sm font-medium text-navy mb-1.5">
+              ที่อยู่คลินิก
+              <span class="text-gray-400 text-xs font-inter font-normal ml-1">/ Clinic Address</span>
+            </label>
+            <textarea id="clinicAddress" name="clinicAddress" rows="2"
+              class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold transition text-base font-inter resize-none"
+              placeholder="ที่อยู่คลินิก (ถ้ามี)"></textarea>
+          </div>
+
+          <!-- Phone + Email row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="phone" class="block text-sm font-medium text-navy mb-1.5">
+                เบอร์โทรศัพท์
+                <span class="text-gray-400 text-xs font-inter font-normal ml-1">/ Phone</span>
+              </label>
+              <input type="tel" id="phone" name="phone"
+                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold transition text-base font-inter"
+                placeholder="0x-xxx-xxxx">
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium text-navy mb-1.5">
+                อีเมล
+                <span class="text-gray-400 text-xs font-inter font-normal ml-1">/ Email</span>
+              </label>
+              <input type="email" id="email" name="email"
+                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold transition text-base font-inter"
+                placeholder="clinic@email.com">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Patient Info -->
+      <section class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="bg-gradient-to-r from-navy to-navy-dark px-5 py-4 flex items-center gap-2">
+          <span class="text-xl">👤</span>
+          <h2 class="text-white font-semibold text-base">ข้อมูลผู้ป่วย / Patient Information</h2>
+        </div>
+        <div class="p-5 space-y-4">
+
+          <!-- Patient Name -->
+          <div>
+            <label for="patientName" class="block text-sm font-medium text-navy mb-1.5">
+              ชื่อผู้ป่วย <span class="text-red-500">*</span>
+              <span class="text-gray-400 text-xs font-inter font-normal ml-1">/ Patient Name</span>
+            </label>
+            <input type="text" id="patientName" name="patientName" required minlength="2"
+              class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold transition text-base font-inter"
+              placeholder="กรุณากรอกชื่อผู้ป่วย">
+          </div>
+
+          <!-- Dentist Name -->
+          <div>
+            <label for="dentistName" class="block text-sm font-medium text-navy mb-1.5">
+              ชื่อทันตแพทย์ <span class="text-red-500">*</span>
+              <span class="text-gray-400 text-xs font-inter font-normal ml-1">/ Dentist Name</span>
+            </label>
+            <input type="text" id="dentistName" name="dentistName" required minlength="2"
+              class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold transition text-base font-inter"
+              placeholder="กรุณากรอกชื่อทันตแพทย์">
+          </div>
+
+          <!-- Preferred Contact -->
+          <div>
+            <label class="block text-sm font-medium text-navy mb-2">
+              ช่องทางติดต่อที่สะดวก
+              <span class="text-gray-400 text-xs font-inter font-normal ml-1">/ Preferred Contact Method</span>
+            </label>
+            <div class="flex flex-wrap gap-4 font-inter">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="contactMethod" value="phone" class="w-4 h-4 text-gold focus:ring-gold border-gray-300">
+                <span class="text-sm text-navy">📞 โทรศัพท์ / Phone</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="contactMethod" value="email" class="w-4 h-4 text-gold focus:ring-gold border-gray-300">
+                <span class="text-sm text-navy">📧 อีเมล / Email</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="contactMethod" value="line" class="w-4 h-4 text-gold focus:ring-gold border-gray-300">
+                <span class="text-sm text-navy">💬 ไลน์ / LINE</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Order Details -->
+      <section class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="bg-gradient-to-r from-navy to-navy-dark px-5 py-4 flex items-center gap-2">
+          <span class="text-xl">🔧</span>
+          <h2 class="text-white font-semibold text-base">รายละเอียดงาน / Order Details</h2>
+        </div>
+        <div class="p-5 space-y-4">
+
+          <!-- Order Type + Material row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Order Type -->
+            <div>
+              <label for="orderType" class="block text-sm font-medium text-navy mb-1.5">
+                ประเภทงาน <span class="text-red-500">*</span>
+                <span class="text-gray-400 text-xs font-inter font-normal ml-1">/ Order Type</span>
+              </label>
+              <select id="orderType" name="orderType" required
+                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold transition text-base font-inter bg-white">
+                <option value="">-- เลือกประเภทงาน --</option>
+                <option value="Crown">🦷 ครอบฟัน (Crown)</option>
+                <option value="Bridge">🌉 สะพานฟัน (Bridge)</option>
+                <option value="Denture">🦷 ฟันปลอม (Denture)</option>
+                <option value="Implant">🔩 รากฟันเทียม (Implant)</option>
+                <option value="Other">📋 อื่นๆ (Other)</option>
+              </select>
+            </div>
+
+            <!-- Material -->
+            <div>
+              <label for="material" class="block text-sm font-medium text-navy mb-1.5">
+                วัสดุที่ต้องการ
+                <span class="text-gray-400 text-xs font-inter font-normal ml-1">/ Material</span>
+              </label>
+              <select id="material" name="material"
+                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold transition text-base font-inter bg-white">
+                <option value="">-- เลือกวัสดุ --</option>
+                <option value="Surgical Resin">Surgical Resin</option>
+                <option value="Zirconia">Zirconia</option>
+                <option value="PMMA">PMMA</option>
+                <option value="Metal">Metal</option>
+                <option value="Flexible Resin">Flexible Resin</option>
+                <option value="Other">อื่นๆ (Other)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Rush Job -->
+          <div class="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-lg p-4">
+            <input type="checkbox" id="rushJob" name="rushJob" class="w-5 h-5 mt-0.5 text-gold focus:ring-gold rounded border-gray-300 cursor-pointer">
+            <div>
+              <label for="rushJob" class="cursor-pointer">
+                <span class="text-sm font-semibold text-amber-800">⚡ งานด่วน / Rush Job</span>
+              </label>
+              <p class="text-xs text-amber-700 mt-0.5 font-inter">หมายเหตุ: งานด่วนอาจมีค่าบริการเพิ่มเติม</p>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div>
+            <label for="notes" class="block text-sm font-medium text-navy mb-1.5">
+              หมายเหตุ / คำแนะนำพิเศษ
+              <span class="text-gray-400 text-xs font-inter font-normal ml-1">/ Special Instructions</span>
+            </label>
+            <textarea id="notes" name="notes" rows="3" maxlength="1000"
+              class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-gold transition text-base font-inter resize-none"
+              placeholder="รายละเอียดเพิ่มเติม เช่น สีฟัน ขนาด หรือคำแนะนำพิเศษ..."></textarea>
+            <p class="text-xs text-gray-400 mt-1 text-right font-inter"><span id="notes-count">0</span>/1000</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: File Upload -->
+      <section class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="bg-gradient-to-r from-navy to-navy-dark px-5 py-4 flex items-center gap-2">
+          <span class="text-xl">📁</span>
+          <h2 class="text-white font-semibold text-base">แนบไฟล์ / File Attachments</h2>
+        </div>
+        <div class="p-5 space-y-4">
+
+          <!-- Drop Zone -->
+          <div id="drop-zone"
+            class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center cursor-pointer transition hover:border-gold hover:bg-gold/5 focus-within:border-gold focus-within:bg-gold/5">
+            <input type="file" id="file-input" multiple accept=".stl,.obj,.3ds,.ply,.zip,.rar,.dcm,.jpg,.jpeg,.png,.pdf" class="hidden">
+            <div class="flex flex-col items-center gap-3">
+              <div class="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center">
+                <span class="text-3xl">📤</span>
+              </div>
+              <div>
+                <p class="text-base font-semibold text-navy">ลากไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือก</p>
+                <p class="text-sm text-gray-500 mt-1 font-inter">Drag & drop or click to browse</p>
+              </div>
+              <p class="text-xs text-gray-400 font-inter">
+                สูงสุด 5 ไฟล์ • ไม่เกิน 300MB ต่อไฟล์<br>
+                <span class="text-gold font-medium">📎 รูปแบบ: .stl, .obj, .3ds, .ply, .zip, .rar, .dcm, .jpg, .png, .pdf</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- File List -->
+          <div id="file-list" class="space-y-2"></div>
+
+          <!-- Upload Progress (hidden until upload starts) -->
+          <div id="upload-progress" class="hidden space-y-3">
+            <div class="flex items-center justify-between text-sm">
+              <span class="text-navy font-medium font-inter">กำลังอัปโหลด...</span>
+              <span id="upload-percent" class="text-gold font-bold font-inter">0%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2.5">
+              <div id="progress-bar" class="bg-gold h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="upload-status" class="text-xs text-gray-500 text-center font-inter"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submit Button -->
+      <div class="pt-2">
+        <button type="submit" id="submit-btn"
+          class="w-full bg-gradient-to-r from-gold to-gold-light text-navy-dark font-bold text-base py-4 px-6 rounded-xl shadow-md hover:shadow-lg hover:from-gold-light hover:to-gold transition-all duration-200 flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed">
+          <span id="submit-icon">📤</span>
+          <span id="submit-text">ส่งคำสั่งซื้อ / Submit Order</span>
+        </button>
+        <p class="text-center text-xs text-gray-400 mt-3 font-inter">
+          * กดส่งแบบฟอร์ม即表示您同意我们的条款和条件<br>
+          * By submitting, you agree to our terms and conditions
+        </p>
+      </div>
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy text-white mt-12">
+    <div class="max-w-3xl mx-auto px-4 py-6 text-center">
+      <p class="text-sm font-inter text-gray-300">
+        🦷 ห.จ.ก S.T.D. DENTALLAB จำกัด — ระบบสั่งงานออนไลน์
+      </p>
+      <p class="text-xs text-gray-400 mt-1 font-inter">
+        STD Order Portal v1.0 © 2026
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

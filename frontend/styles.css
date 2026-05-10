@@ -1,0 +1,213 @@
+/* ========================================
+   STD Order Portal — Custom Styles
+   ======================================== */
+
+/* Base */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f2f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a430;
+}
+
+/* Text selection */
+::selection {
+  background: #d4af37;
+  color: #16213e;
+}
+
+/* ========================================
+   Form Styles
+   ======================================== */
+
+/* Input focus states */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* Radio button custom */
+input[type="radio"]:checked {
+  background-color: #d4af37;
+  border-color: #d4af37;
+}
+
+input[type="radio"]:checked + span {
+  color: #16213e;
+  font-weight: 600;
+}
+
+/* Checkbox custom */
+input[type="checkbox"]:checked {
+  background-color: #d4af37;
+  border-color: #d4af37;
+}
+
+/* File input preview items */
+.file-item {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* File type icons */
+.file-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.file-icon.stl, .file-icon.obj, .file-icon.3ds {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+.file-icon.ply {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+.file-icon.dcm {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+.file-icon.jpg, .file-icon.jpeg, .file-icon.png {
+  background: #fff3e0;
+  color: #e65100;
+}
+.file-icon.pdf {
+  background: #ffebee;
+  color: #c62828;
+}
+.file-icon.zip, .file-icon.rar {
+  background: #fce4ec;
+  color: #ad1457;
+}
+
+/* ========================================
+   Drop Zone Styles
+   ======================================== */
+
+#drop-zone.drag-over {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.08);
+  transform: scale(1.01);
+}
+
+#drop-zone.drag-over .drag-active {
+  display: block;
+}
+
+/* ========================================
+   Progress Bar
+   ======================================== */
+
+#progress-bar {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255,255,255,0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255,255,255,0.15) 50%,
+    rgba(255,255,255,0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+  animation: progress-stripes 1s linear infinite;
+}
+
+@keyframes progress-stripes {
+  from { background-position: 1rem 0; }
+  to { background-position: 0 0; }
+}
+
+/* ========================================
+   Submit Button
+   ======================================== */
+
+#submit-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+#submit-btn:disabled {
+  cursor: not-allowed;
+  background: #9ca3af;
+}
+
+/* ========================================
+   Error Banner
+   ======================================== */
+
+#error-banner {
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+   Responsive Adjustments
+   ======================================== */
+
+@media (max-width: 640px) {
+  section .p-5 {
+    padding: 1rem;
+  }
+  
+  header .max-w-3xl {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  #submit-btn {
+    font-size: 1rem;
+    padding: 0.875rem 1.5rem;
+  }
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+  header, footer, #submit-btn {
+    display: none;
+  }
+  
+  body {
+    background: white;
+  }
+  
+  section {
+    box-shadow: none;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 1rem;
+  }
+}
